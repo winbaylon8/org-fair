@@ -1,0 +1,6 @@
+# Copy to android/key.properties and fill in the passwords you chose when you
+# ran keytool. key.properties is in .gitignore: never commit it.
+storePassword=your-store-password
+keyPassword=your-key-password
+keyAlias=upload
+storeFile=/Users/winbeallebaylon/upload-keystore.jks

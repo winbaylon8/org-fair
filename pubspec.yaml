@@ -1,0 +1,21 @@
+name: org_fair
+description: "CC 207B Unit 8 Assignment: CICT Org Fair App, Part 4 (release and deployment)."
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  package_info_plus: ^10.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
