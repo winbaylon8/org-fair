@@ -119,16 +119,30 @@ needs a server of your own that holds the key and that the app calls instead.
 
 **(8 points) — CI catches a bug.**
 
-**YOURS** — the branch, the pull request and the four screenshots. The flow
-works as the brief describes; I checked that the test really guards that text:
+Done on https://github.com/winbaylon8/org-fair, **pull request #1**.
+
+| Step | Result |
+|---|---|
+| Branch `fix-cancelled-label`, chip changed to "Canceled", PR opened | CI run #4 **failed** in 1m0s |
+| What failed | `flutter analyze` passed, **`flutter test` failed**, `flutter build web` was skipped |
+| Which test | `TODO 9: cancelled events are marked`, in `test/events_test.dart` |
+| Fixed on the same branch, pushed | CI run #5 **passed** in 1m30s |
+| Merged into main | CI #6 and Deploy #5 both **passed**, and the deploy started on its own |
+
+Nobody triggered that last deployment. `deploy.yml` has
+`push: branches: [main]`, so the merge commit started it, it rebuilt the site
+and republished it to GitHub Pages without a human step.
+
+Screenshots: `CC207B-Screenshots/Unit-8-Assignment/part-c-ci/`.
+
+Why it failed, in one line: the chip and the test have to agree.
 
 - `lib/widgets/event_tile.dart:61` renders `const Chip(label: Text('Cancelled'))`
 - `test/events_test.dart:166` asserts `expect(find.text('Cancelled'), findsOneWidget)`
 
-So changing the chip to `'Canceled'` makes `events_test.dart` fail, `ci.yml`
-goes red on the pull request, and changing it back makes it green. After the
-merge, `deploy.yml` starts on its own because of the `push: branches: [main]`
-trigger.
+This is what CI is for. The change was perfectly valid Dart, it compiled, and
+`flutter analyze` was happy with it — nothing but the test knew it was wrong.
+Without CI it would have reached main and the live site unnoticed.
 
 **(4 points) — Is `deploy.yml` continuous delivery or continuous deployment?**
 
