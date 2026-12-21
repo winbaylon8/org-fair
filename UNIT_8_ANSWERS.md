@@ -45,7 +45,27 @@ fetches `version.json` over HTTP instead. That is why the tile shows
 
 **B3 (4 points) — Problems opening the live site on a phone, and how you fixed them.**
 
-**YOURS** — this needs the deployed site. Things to check if events do not load:
+The site is live at https://winbaylon8.github.io/org-fair/ and What's On loads
+the Contentful events correctly, so none of the CORS or mixed-content problems
+below actually occurred.
+
+**One problem did happen, in CI rather than in the browser.** The first three
+workflow runs all failed. `subosito/flutter-action` with `channel: stable`
+installed Flutter **3.50.3**, while this project was written on **3.47.7**. In
+3.50, `package:flutter/material.dart` is deprecated in favour of
+`package:material_ui/material_ui.dart`, so `flutter analyze` reported an info
+on every file and exited non-zero: 18 issues in this project, 7 in the
+exercise. Nothing was wrong with the code. The fix was to pin
+`flutter-version: '3.47.7'` in both workflows so the build no longer floats on
+whichever Flutter is newest that day. CI went green immediately afterwards.
+
+A second, expected failure followed: the deploy job built and tested fine but
+could not publish, with `Failed to create deployment (status: 404) ... Ensure
+GitHub Pages has been enabled`. That was simply Settings > Pages > Source not
+yet set to GitHub Actions. Setting it and re-running the workflow published the
+site.
+
+Things that did **not** go wrong here, but are worth knowing:
 
 - DevTools > Console showing a CORS error means Contentful has not been told to
   trust `https://<user>.github.io`. For Contentful's Content Delivery API this
@@ -166,3 +186,12 @@ Losing `upload-keystore.jks`:
 
 That is why the keystore belongs outside the project folder, out of Git, and
 backed up somewhere you will still have in two years.
+
+---
+
+## Evidence URLs
+
+| Field | Value |
+|---|---|
+| GitHub repository | https://github.com/winbaylon8/org-fair |
+| Deployed Web App URL | https://winbaylon8.github.io/org-fair/ |

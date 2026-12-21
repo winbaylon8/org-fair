@@ -1,6 +1,8 @@
 # CICT Org Fair
 
-**Live web app:** _(paste the GitHub Pages URL here once the first deploy finishes)_
+**Live web app:** https://winbaylon8.github.io/org-fair/
+
+**Repository:** https://github.com/winbaylon8/org-fair
 
 CC 207B Unit 8 Assignment — CICT Org Fair App, part 4: releasing the app.
 Winbealle Baylon, BSIT 3B.
